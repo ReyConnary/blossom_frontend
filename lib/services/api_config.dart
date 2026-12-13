@@ -6,5 +6,9 @@
 // later migrating to online hosting.
 //
 // Change ONLY this value when switching environments.
-const String kApiBaseUrl = 'http://localhost:8081/api';
-// const String kApiBaseUrl = 'http://10.0.2.2:8081/api';
+// const String kApiBaseUrl = 'http://172.10.2.48:8081/api'; //FTI Lt 12-2
+// const String kApiBaseUrl = 'http://172.10.2.48:8081/api'; //FTI Lt 12-2
+// const String kApiBaseUrl = 'http://192.168.31.81:8081/api'; //Rumah Bawah
+// const String kApiBaseUrl = 'http://192.168.100.10:8081/api'; //Rumah Atas
+const String kApiBaseUrl = 'http://localhost:8081/api'; //Laptop local
+// const String kApiBaseUrl = 'http://10.0.2.2:8081/api'; //Emulator

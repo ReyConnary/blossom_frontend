@@ -6,4 +6,9 @@
 class CurrentUser {
   static int? personnelId;
   static String fullName = '';
+  static int? clearanceId;
+  static String? picture;
+  static bool get isPekerja => clearanceId == 1;
+  static bool get isAdmin => clearanceId == 4;
+  static bool get isMaster => clearanceId == 3;
 }

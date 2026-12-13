@@ -24,4 +24,11 @@ class AuthApi {
     debugPrint('[AUTH_API] raw data type: ${response.data.runtimeType}');
     return response.data['data'] as Map<String, dynamic>;
   }
+
+  Future<Map<String, dynamic>> refresh(String refreshToken) async {
+    final response = await _dio.post('/refresh', data: {
+      'refresh_token': refreshToken,
+    });
+    return response.data['data'] as Map<String, dynamic>;
+  }
 }

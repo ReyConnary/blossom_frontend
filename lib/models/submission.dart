@@ -1,12 +1,16 @@
 enum SubmissionStatus { pending, approved, rejected }
 
-// MySQLi returns numeric columns as strings in JSON (e.g. "1" instead of 1),
-// so every int field from the API must be parsed through this instead of
-// a direct `as int` cast.
 int _asInt(dynamic value) {
   if (value is int) return value;
   if (value is String) return int.parse(value);
   throw FormatException('Expected int-like value, got: $value');
+}
+
+bool _asBool(dynamic value) {
+  if (value is bool) return value;
+  if (value is int) return value == 1;
+  if (value is String) return value == '1' || value.toLowerCase() == 'true';
+  return false;
 }
 
 SubmissionStatus _parseStatus(String raw) {
@@ -28,6 +32,7 @@ class Submission {
   final int currentStep;
   final String title;
   final String? description;
+  final String? proof;
   final SubmissionStatus status;
   final String dateCreated;
   final String? dateFinished;
@@ -39,6 +44,7 @@ class Submission {
     required this.currentStep,
     required this.title,
     this.description,
+    this.proof,
     required this.status,
     required this.dateCreated,
     this.dateFinished,
@@ -52,6 +58,7 @@ class Submission {
       currentStep: _asInt(json['CurrentStep']),
       title: json['Title'] as String,
       description: json['Description'] as String?,
+      proof: json['Proof'] as String?,
       status: _parseStatus(json['Status'] as String),
       dateCreated: json['DateCreated'] as String,
       dateFinished: json['DateFinished'] as String?,
@@ -63,11 +70,13 @@ class SubmissionType {
   final int submissionTypeId;
   final String title;
   final String? description;
+  final bool proofRequired;
 
   SubmissionType({
     required this.submissionTypeId,
     required this.title,
     this.description,
+    required this.proofRequired,
   });
 
   factory SubmissionType.fromJson(Map<String, dynamic> json) {
@@ -75,6 +84,7 @@ class SubmissionType {
       submissionTypeId: _asInt(json['SubmissionTypeID']),
       title: json['Title'] as String,
       description: json['Description'] as String?,
+      proofRequired: _asBool(json['ProofRequired']),
     );
   }
 }
