@@ -8,8 +8,8 @@ import '../services/current_user.dart';
 class AdminApi {
   final Dio _dio = Dio(BaseOptions(
     baseUrl: kApiBaseUrl,
-    connectTimeout: const Duration(seconds: 10),
-    receiveTimeout: const Duration(seconds: 10),
+    connectTimeout: const Duration(seconds: 60),
+    receiveTimeout: const Duration(seconds: 60),
   ))..interceptors.add(AuthInterceptor());
 
   // GET /personnel — full list for the Admin table

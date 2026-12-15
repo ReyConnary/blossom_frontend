@@ -6,8 +6,8 @@ import 'api_config.dart';
 class AuthApi {
   final Dio _dio = Dio(BaseOptions(
     baseUrl: kApiBaseUrl,
-    connectTimeout: const Duration(seconds: 10),
-    receiveTimeout: const Duration(seconds: 10),
+    connectTimeout: const Duration(seconds: 60),
+    receiveTimeout: const Duration(seconds: 60),
   ));
 
   Future<Map<String, dynamic>> login({

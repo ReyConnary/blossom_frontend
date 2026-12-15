@@ -5,8 +5,8 @@ import 'api_config.dart';
 class SubmissionApi {
   final Dio _dio = Dio(BaseOptions(
     baseUrl: kApiBaseUrl,
-    connectTimeout: const Duration(seconds: 10),
-    receiveTimeout: const Duration(seconds: 10),
+    connectTimeout: const Duration(seconds: 60),
+    receiveTimeout: const Duration(seconds: 60),
   ))..interceptors.add(AuthInterceptor());
 
   Future<List<dynamic>> getSubmissionTypes() async {

@@ -1,4 +1,5 @@
 import 'package:blossom_app/services/api_config.dart';
+import 'package:blossom_app/widgets/file_size_check.dart';
 import 'package:blossom_app/widgets/submission_progress_ladder.dart';
 import 'package:blossom_app/widgets/submission_reject_reason.dart';
 import 'package:file_picker/file_picker.dart';
@@ -179,6 +180,10 @@ class _NewSubmissionFormState extends State<_NewSubmissionForm> {
   Future<void> _pickFile() async {
     final result = await FilePicker.pickFiles(type: FileType.image);
     if (result != null && result.files.single.path != null) {
+      if (isFileTooLarge(result.files.single.path!)) {
+        if (mounted) await showResultDialog(context, success: false, message: 'Ukuran file maksimal 1MB.');
+        return;
+      }
       setState(() => _pickedFilePath = result.files.single.path);
     }
   }

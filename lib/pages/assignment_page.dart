@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:blossom_app/services/api_config.dart';
 import 'package:blossom_app/widgets/assignment_progress_ladder.dart';
+import 'package:blossom_app/widgets/file_size_check.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../models/assignment.dart';
@@ -53,9 +54,14 @@ class _AssignmentPageState extends State<AssignmentPage> {
   }
 
   Future<void> _handleComplete(Assignment a, String? filePath) async {
-    if (a.completionProofRequired && filePath == null) {
-      _showError('Bukti penyelesaian wajib diunggah untuk tugas ini');
-      return;
+    if (a.completionProofRequired) {
+      final result = await FilePicker.pickFiles(type: FileType.image);
+      if (result == null || result.files.single.path == null) return;
+      if (isFileTooLarge(result.files.single.path!)) {
+        _showError('Ukuran file bukti maksimal 1MB');
+        return;
+      }
+      filePath = result.files.single.path;
     }
     setState(() => _busyIds.add(a.assignmentId));
     try {
@@ -173,8 +179,12 @@ class _CompleteAssignmentSheetState extends State<_CompleteAssignmentSheet> {
   Future<void> _pick() async {
     final result = await FilePicker.pickFiles(
         type: FileType.custom,
-        allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png']);
+        allowedExtensions: ['jpg', 'jpeg', 'png']);
     if (result != null && result.files.single.path != null) {
+      if (isFileTooLarge(result.files.single.path!)) {
+        if (mounted) await showResultDialog(context, success: false, message: 'Ukuran file maksimal 1MB.');
+        return;
+      }
       setState(() => _filePath = result.files.single.path);
     }
   }
@@ -244,7 +254,7 @@ class _CompleteAssignmentSheetState extends State<_CompleteAssignmentSheet> {
                         textAlign: TextAlign.center),
                     const SizedBox(height: 4),
                     const Text(
-                        'Format yang didukung: PDF, JPG, PNG (maks. 10MB)',
+                        'Format yang didukung: JPG, PNG (maks. 1MB)',
                         style: TextStyle(fontSize: 10, color: Colors.black38)),
                   ]),
                 ),

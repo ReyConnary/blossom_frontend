@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:blossom_app/widgets/file_size_check.dart';
 import 'package:flutter/material.dart';
 import '../models/personnel_admin.dart';
 import 'package:image_picker/image_picker.dart';
@@ -53,7 +54,13 @@ class _AdminPersonnelFormPageState extends State<AdminPersonnelFormPage> {
     try {
       final picker = ImagePicker();
       final picked = await picker.pickImage(source: ImageSource.gallery, imageQuality: 80);
-      if (picked != null) setState(() => _pickedImage = File(picked.path));
+      if (picked != null) {
+        if (isFileTooLarge(picked.path)) {
+          if (mounted) await showResultDialog(context, success: false, message: 'Ukuran file maksimal 1MB.');
+          return;
+        }
+        setState(() => _pickedImage = File(picked.path));
+      }
     } catch (e) {
       if (mounted) await showResultDialog(context, success: false, message: 'Gagal membuka galeri: $e');
     }

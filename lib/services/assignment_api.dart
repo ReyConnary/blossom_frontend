@@ -5,8 +5,8 @@ import 'api_config.dart';
 class AssignmentApi {
   final Dio _dio = Dio(BaseOptions(
     baseUrl: kApiBaseUrl,
-    connectTimeout: const Duration(seconds: 10),
-    receiveTimeout: const Duration(seconds: 10),
+    connectTimeout: const Duration(seconds: 60),
+    receiveTimeout: const Duration(seconds: 60),
   ))..interceptors.add(AuthInterceptor());
 
   // POST /assignments
@@ -85,4 +85,20 @@ Future<void> reject(int assignmentId, {required int personnelId, String? reason}
     final response = await _dio.get('/assignments/pending-verification/$personnelId');
     return response.data as List<dynamic>;
   }
+
+Future<List<dynamic>> getAllPending() async {
+  final response = await _dio.get('/assignments/all-pending');
+  return response.data as List<dynamic>;
+}
+
+Future<void> overrideDecision({
+  required int assignmentId,
+  required String decision,
+  String? reason,
+}) async {
+  await _dio.post('/assignments/$assignmentId/override', data: {
+    'Decision': decision,
+    'Reason': reason,
+  });
+}
 }

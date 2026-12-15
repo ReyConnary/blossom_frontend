@@ -1,4 +1,5 @@
 import 'package:blossom_app/pages/admin_submission_type_list_page.dart';
+import 'package:blossom_app/pages/master_all_pending_assignments.dart';
 import 'package:blossom_app/pages/master_all_pending_page.dart';
 import 'package:blossom_app/services/admin_api.dart';
 import 'package:blossom_app/services/auth_service.dart';
@@ -209,56 +210,75 @@ if (!isAdmin) ...[
 
   const SizedBox(height: 24),
 
-  const Text('Penugasan', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+const Text('Penugasan', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+const SizedBox(height: 12),
+
+// Personal assignments — visible to Pekerja
+if (!CurrentUser.isMaster)
+  _MenuTile(
+    icon: Icons.assignment_outlined,
+    title: 'Penugasan Saya',
+    subtitle: 'Lihat dan kerjakan tugas yang diberikan kepada Anda',
+    color: kAccentColor,
+    onTap: () => Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const AssignmentPage()),
+    ),
+  ),
+
+if (CurrentUser.isMaster) ...[
   const SizedBox(height: 12),
+  _MenuTile(
+    icon: Icons.admin_panel_settings,
+    title: 'Semua Penugasan Pending',
+    subtitle: 'Lihat dan putuskan penugasan sebagai Master (Override)',
+    color: Colors.deepPurple,
+    onTap: () => Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const MasterAllPendingAssignmentsPage(),
+      ),
+    ),
+  ),
+],
 
-  if (!CurrentUser.isMaster)
-    _MenuTile(
-      icon: Icons.checklist_rtl_outlined,
-      title: 'Penugasan Saya',
-      subtitle: 'Lihat dan kerjakan tugas yang diberikan',
-      color: Colors.teal,
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const AssignmentPage()),
-      ),
+if (!isPekerja) ...[
+  const SizedBox(height: 12),
+  _MenuTile(
+    icon: Icons.add_task_outlined,
+    title: 'Beri Tugas',
+    subtitle: 'Berikan tugas baru kepada Pekerja',
+    color: Colors.orange,
+    onTap: () => Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const CreateAssignmentPage()),
     ),
+  ),
+  const SizedBox(height: 12),
+  _MenuTile(
+    icon: Icons.verified_outlined,
+    title: 'Verifikasi Penugasan',
+    subtitle: 'Tinjau tugas yang telah diselesaikan',
+    color: Colors.green,
+    onTap: () => Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const AssignmentVerificationPage()),
+    ),
+  ),
+  const SizedBox(height: 12),
+  _MenuTile(
+    icon: Icons.history,
+    title: 'Riwayat Penugasan',
+    subtitle: 'Semua tugas yang pernah Anda berikan',
+    color: Colors.blueGrey,
+    onTap: () => Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const AssignmentHistoryPage()),
+    ),
+  ),
+],
 
-  if (!isPekerja) ...[
-    const SizedBox(height: 12),
-    _MenuTile(
-      icon: Icons.add_task_outlined,
-      title: 'Beri Tugas',
-      subtitle: 'Berikan tugas baru kepada Pekerja',
-      color: Colors.orange,
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const CreateAssignmentPage()),
-      ),
-    ),
-    const SizedBox(height: 12),
-    _MenuTile(
-      icon: Icons.verified_outlined,
-      title: 'Verifikasi Penugasan',
-      subtitle: 'Tinjau tugas yang telah diselesaikan',
-      color: Colors.green,
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const AssignmentVerificationPage()),
-      ),
-    ),
-    const SizedBox(height: 12),
-    _MenuTile(
-      icon: Icons.history,
-      title: 'Riwayat Penugasan',
-      subtitle: 'Semua tugas yang pernah Anda berikan',
-      color: Colors.blueGrey,
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const AssignmentHistoryPage()),
-      ),
-    ),
-  ],
+const SizedBox(height: 24),
 
   const SizedBox(height: 24),
 ],
