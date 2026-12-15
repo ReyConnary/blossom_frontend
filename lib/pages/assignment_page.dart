@@ -54,14 +54,10 @@ class _AssignmentPageState extends State<AssignmentPage> {
   }
 
   Future<void> _handleComplete(Assignment a, String? filePath) async {
-    if (a.completionProofRequired) {
-      final result = await FilePicker.pickFiles(type: FileType.image);
-      if (result == null || result.files.single.path == null) return;
-      if (isFileTooLarge(result.files.single.path!)) {
-        _showError('Ukuran file bukti maksimal 1MB');
-        return;
-      }
-      filePath = result.files.single.path;
+    if (a.completionProofRequired &&
+        (filePath == null || filePath.isEmpty)) {
+      _showError('Silakan pilih foto bukti penyelesaian.');
+      return;
     }
     setState(() => _busyIds.add(a.assignmentId));
     try {
